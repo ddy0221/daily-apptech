@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
@@ -29,6 +30,8 @@ LINK_SITE = "https://damoang.net"
 LINK_LIST = LINK_SITE + "/economy"
 QUIZ_SITE = "https://quiz.jjyu.co.kr"
 QUIZ_PAGE = QUIZ_SITE + "/today/"
+PANEL_SITE = "https://fgdalba.com"
+PANEL_FEED = PANEL_SITE + "/feed/"
 # 더 쓰는 앱이 생기면 여기에 이름을 추가한다.
 QUIZ_APPS = ("토스", "카카오뱅크", "케이뱅크")
 
@@ -373,6 +376,108 @@ def collect_quiz(today):
     return {"items": parse_quiz(fetch(QUIZ_PAGE), today), "source": QUIZ_PAGE}
 
 
+# ---------- 비대면 조사 공고 ----------
+
+# 집에서 할 수 있다고 적힌 것만 고른다. "온라인 쇼핑 좌담회"처럼 주제만 온라인인 글은 해당하지 않는다.
+REMOTE = re.compile(r"비대면|화상|재택|유치\s*조사|(?:온라인|전화|모바일|줌|zoom)\s*(?:으로|을 통한)?\s*"
+                    r"(?:조사|설문|인터뷰|좌담회|테스트|리서치|FG[ID]|진행)", re.I)
+# 지하철역, 방문, 회의실처럼 직접 가거나 찾아오는 표시가 장소에 있으면 뺀다.
+ON_SITE = re.compile(r"(?<!지)역(?![가-힣])|(?<!지)역\s*(?:부근|근처|인근)|부근|근처|인근|출구|도보|방문|내방|회의실|본사|빌딩|\d+층")
+FIELD = re.compile(r"\*\s*(대상\s*조건|대상|일정|날짜|시간|소요\s*시간|사례비|참석비|장소|조사\s*방법|진행\s*방법|상세\s*내용)\s*:?")
+
+
+def panel_fields(text):
+    text = re.split(r"<신청 방법>|※|[참삼]가를 원하시는", text)[0]
+    parts = FIELD.split(text)
+    fields = {}
+    for label, value in zip(parts[1::2], parts[2::2]):
+        fields.setdefault(re.sub(r"\s", "", label), value.strip())
+    return fields
+
+
+def panel_amount(text):
+    won = []
+    for man, cheon, plain in re.findall(r"(\d+)\s*만\s*(?:(\d)\s*천)?\s*원|(\d[\d,]{2,})\s*원", text):
+        won.append(int(plain.replace(",", "")) if plain else int(man) * 10000 + int(cheon or 0) * 1000)
+    if not won:
+        return "미확인"
+    return f"{min(won):,}원" + ("부터" if max(won) > min(won) else "")
+
+
+def panel_last_day(text, posted):
+    """일정에 적힌 마지막 날짜. 없으면 None."""
+    days = []
+    for y, m, d, end in re.findall(
+            r"(?:(20\d\d)\s*[년/.]\s*)?(\d{1,2})\s*[월/]\s*(\d{1,2})(?:일)?(?:\([^)]*\))?(?:\s*~\s*(\d{1,2})(?:일|(?=\s|$)))?", text):
+        for day in filter(None, (d, end)):
+            try:
+                value = posted.replace(year=int(y or posted.year), month=int(m), day=int(day))
+                if not y and (posted - value).days > 180:
+                    value = value.replace(year=value.year + 1)
+                days.append(value)
+            except ValueError:
+                pass
+    return max(days, default=None)
+
+
+def panel_who(text):
+    found = [re.search(p, text) for p in (
+        r"(?:만\s*)?\d{1,2}\s*세?\s*[~\-]\s*\d{1,2}\s*세|(?:만\s*)?\d{1,2}\s*세\s*(?:이상|미만|이하)|\d{4}년?생?\s*~\s*\d{4}년생",
+        r"남녀|남\s*/\s*여|여성|남성", r"전국|수도권|서울")]
+    return " ".join(m[0] for m in found if m)
+
+
+def parse_panels(feed, today):
+    items = []
+    for block in re.findall(r"<item>(.*?)</item>", feed, re.S):
+        def tag(name):
+            m = re.search(rf"<{name}[^>]*>(.*?)</{name}>", block, re.S)
+            return re.sub(r"^\s*<!\[CDATA\[|\]\]>\s*$", "", m[1]) if m else ""
+        title, url = clean(tag("title")), tag("link").strip()
+        try:
+            posted = parsedate_to_datetime(tag("pubDate")).astimezone(KST).date()
+        except (TypeError, ValueError):
+            continue
+        u = urlsplit(url)
+        if u.scheme != "https" or u.netloc != "fgdalba.com" or u.query or u.fragment:
+            continue
+        f = panel_fields(clean(re.sub(r"<(?:br|/p|/li|/div)[^>]*>", " ", tag("content:encoded"))))
+        place = f.get("장소", "")
+        how = " ".join((title, place, f.get("조사방법", ""), f.get("진행방법", "")))
+        if not (REMOTE.search(how) or place.startswith("온라인")) or ON_SITE.search(place):
+            continue
+        schedule = f.get("일정") or f.get("날짜") or ""
+        last = panel_last_day(schedule, posted)
+        if (last and last < today) or (not last and (today - posted).days > 21):
+            continue
+        notes = []
+        if who := panel_who(f.get("대상조건") or f.get("대상") or ""):
+            notes.append(f"대상: {who} (세부 조건은 공고에서 확인)")
+        if last:
+            notes.append(f"{last.month}월 {last.day}일까지 진행")
+        if re.search(r"인터뷰", place) and "이동" in place:
+            notes.append("설문 뒤 인터뷰에 뽑히면 직접 만날 수 있음")
+        items.append({"id": hashlib.sha256(url.encode()).hexdigest()[:10], "name": title[:60], "url": url,
+                      "amount": panel_amount(f.get("사례비") or f.get("참석비") or ""),
+                      "posted": posted.isoformat(), "notes": notes})
+    return items
+
+
+def collect_panels(today):
+    pages = [PANEL_FEED] + [f"{PANEL_FEED}?paged={n}" for n in range(2, 6)]
+    check_robots(PANEL_SITE, pages)
+    items = {}
+    for n, url in enumerate(pages):
+        if n:
+            time.sleep(2)
+        feed = fetch(url)
+        if "<item>" not in feed:
+            raise SourceError("공고 목록의 구조가 바뀜")
+        for item in parse_panels(feed, today):
+            items.setdefault(item["id"], item)
+    return {"items": list(items.values()), "source": PANEL_SITE}
+
+
 # ---------- 저장 ----------
 
 def load(path, default):
@@ -396,7 +501,8 @@ def main(quiz_only=False):
     today = now.date()
     old = load(DATA, {})
     result = {"date": today.isoformat(), "updatedAt": now.isoformat(timespec="minutes")}
-    for key, collect in (("links", skip_links if quiz_only else collect_links), ("quiz", collect_quiz)):
+    for key, collect in (("links", skip_links if quiz_only else collect_links), ("quiz", collect_quiz),
+                         ("panels", collect_panels)):
         try:
             result[key] = {"ok": True, "at": now.strftime("%H:%M"), **collect(today)}
         except Exception as e:  # 한쪽이 실패해도 다른 쪽은 살린다.
@@ -413,7 +519,7 @@ def main(quiz_only=False):
     history[result["date"]] = {k: result[k]["ok"] for k in ("links", "quiz")}
     save(HISTORY, history)
     print(result["updatedAt"], history[result["date"]],
-          "링크", len(result["links"]["items"]), "퀴즈 앱", len(result["quiz"]["items"]))
+          "링크", len(result["links"]["items"]), "퀴즈 앱", len(result["quiz"]["items"]), "비대면 공고", len(result["panels"]["items"]))
 
 
 if __name__ == "__main__":

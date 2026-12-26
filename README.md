@@ -1,6 +1,6 @@
 # 오늘의 앱테크
 
-네이버페이 적립 링크와 퀴즈 정답을 하루 한 번 모아 보여주는 핸드폰용 페이지입니다.
+네이버페이 적립 링크, 퀴즈 정답, 집에서 하는 조사 공고를 하루 한 번 모아 보여주는 핸드폰용 페이지입니다.
 
 - 매일 한국 시간 오전 8시 40분쯤 GitHub Actions가 퀴즈 정답을 갱신합니다.
 - 링크 출처는 GitHub의 접속을 거절하므로, 링크는 PC 예약 작업이 `scripts/pc_update.py`로 갱신합니다.
@@ -8,4 +8,4 @@
 - 완료 표시와 금액 기록은 보는 사람의 브라우저에만 저장됩니다.
 - 갱신에 실패하면 지난 자료 대신 실패했다고 표시합니다. 날짜별 결과는 `history.json`에 있습니다.
 
-출처: [다모앙 알뜰구매](https://damoang.net/economy), [QUIZDAY](https://quiz.jjyu.co.kr/today/)
+출처: [다모앙 알뜰구매](https://damoang.net/economy), [QUIZDAY](https://quiz.jjyu.co.kr/today/), [좌담회꿀알바](https://fgdalba.com/)

@@ -3,6 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const DONE_KEY = "apptech.done.v1";
 const LOG_KEY = "apptech.log.v1";
+const APPLIED_KEY = "apptech.applied.v1";
 const SAFE_HOST = /^(?:campaign2|home\.pay|point\.pay|new-m\.pay|insurance\.pay|mycar|mkt|external-token\.pay)\.naver\.com$/;
 
 let data = null;      // data.json 내용
@@ -228,6 +229,40 @@ function renderQuiz() {
   }));
 }
 
+// ---------- 비대면 조사 공고 ----------
+
+function renderPanels() {
+  const items = isToday() && data.panels?.ok
+    ? data.panels.items.filter((i) => i.url.startsWith("https://fgdalba.com/")) : [];
+  const saved = read(APPLIED_KEY, []);
+  const applied = new Set(Array.isArray(saved) ? saved : []);
+  $("panels-empty").hidden = !(isToday() && data.panels?.ok && !items.length);
+  // 신청한 공고는 날짜가 바뀌어도 표시를 남기고 뒤로 보낸다.
+  $("panels").replaceChildren(...[...items].sort((a, b) => applied.has(a.id) - applied.has(b.id)).map((item) => {
+    const on = applied.has(item.id);
+    const li = el("li", on ? "done" : "");
+    const tick = el("button", "tick");
+    tick.type = "button";
+    tick.setAttribute("aria-pressed", String(on));
+    tick.setAttribute("aria-label", `${item.name} 신청함 표시`);
+    tick.append(el("span", "", "✓"));
+    tick.onclick = () => {
+      if (on) applied.delete(item.id); else applied.add(item.id);
+      write(APPLIED_KEY, [...applied].slice(-200));
+      renderPanels();
+    };
+    const body = el("div", "item");
+    const a = el("a", "open");
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.append(el("b", "", item.name), el("span", "amount", item.amount));
+    body.append(a, ...item.notes.map((text) => el("span", "meta", text)));
+    li.append(tick, body);
+    return li;
+  }));
+}
+
 // ---------- 상태 ----------
 
 function renderStatus() {
@@ -244,8 +279,10 @@ function renderStatus() {
   const today = isToday();
   $("links-section").hidden = !today;
   $("quiz-section").hidden = !today;
+  $("panels-section").hidden = !today || !data.panels;
   show($("links-error"), today && !data.links.ok ? `링크 갱신 실패: ${data.links.error}` : "");
   show($("quiz-error"), today && !data.quiz.ok ? `퀴즈 갱신 실패: ${data.quiz.error}` : "");
+  show($("panels-error"), today && data.panels && !data.panels.ok ? `공고 갱신 실패: ${data.panels.error}` : "");
 }
 
 function render() {
@@ -259,6 +296,7 @@ function render() {
   renderStatus();
   renderLinks();
   renderQuiz();
+  renderPanels();
 }
 
 async function load() {
