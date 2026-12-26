@@ -1,0 +1,300 @@
+{
+ "date": "2026-12-26",
+ "updatedAt": "2026-12-26T13:57+09:00",
+ "links": {
+  "ok": true,
+  "at": "13:57",
+  "items": [
+   {
+    "id": "c9171b84e6",
+    "name": "KB손해보험",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122601_2612_0959",
+    "alt": [],
+    "amount": "15원",
+    "openAt": null,
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기"
+    ],
+    "optional": false
+   },
+   {
+    "id": "10f82357be",
+    "name": "아우디",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_car_261226_1756",
+    "alt": [],
+    "amount": "10원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "f3b9e16c16",
+    "name": "Npay 혜택",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261226",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "a17200bd5a",
+    "name": "Npay 스타벅스 QR 결제",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_starbucks_261226",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "49dc10cd9f",
+    "name": "Npay 인기 보험",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_popular_insur_261226",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기"
+    ],
+    "optional": false
+   },
+   {
+    "id": "7ceca9a0be",
+    "name": "연금 혜택 확인",
+    "url": "https://point.pay.naver.com/mission-detail?dataType=module&rank=7&pageKey=pensionmission&rankType=RANDOM_DAILY&sortCompletedAdToLast=false&mssCode=pensionmission",
+    "alt": [],
+    "amount": "20원",
+    "openAt": null,
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기",
+     "열린 화면에서 배너를 눌러야 함",
+     "일주일에 한 번"
+    ],
+    "optional": false
+   },
+   {
+    "id": "2d7bddd82b",
+    "name": "마이카",
+    "url": "https://mycar.naver.com/?from=push1",
+    "alt": [
+     "https://mycar.naver.com/?from=infoPush"
+    ],
+    "amount": "최대 12원",
+    "openAt": null,
+    "notes": [
+     "열린 화면에서 배너를 눌러야 함"
+    ],
+    "optional": false
+   },
+   {
+    "id": "d2ca845f9b",
+    "name": "결제홈 하단 위아래 스크롤 15초 보기",
+    "url": "https://new-m.pay.naver.com/historybenefit/home",
+    "alt": [],
+    "amount": "10원",
+    "openAt": null,
+    "notes": [
+     "15초 머물러야 함",
+     "한 달 5회까지"
+    ],
+    "optional": false
+   },
+   {
+    "id": "8b14c56482",
+    "name": "네이버페이 홈",
+    "url": "https://home.pay.naver.com/?from=main_pay_icon",
+    "alt": [
+     "https://home.pay.naver.com/?from=pay_main"
+    ],
+    "amount": "3원",
+    "openAt": null,
+    "notes": [
+     "열린 화면에서 적립 버튼을 눌러야 함"
+    ],
+    "optional": false
+   },
+   {
+    "id": "e360a62f1b",
+    "name": "쇼핑라이브 적립",
+    "url": "https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074",
+    "alt": [],
+    "amount": "1원씩 3건",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "473b79ddb0",
+    "name": "네이버 운세",
+    "url": "https://ofw.adison.co/u/naverpay/ads/730013",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [
+     "행사 기간에만 적립"
+    ],
+    "optional": false
+   },
+   {
+    "id": "1dfb679fb3",
+    "name": "보험 방문 랜덤 포인트",
+    "url": "https://insurance.pay.naver.com/?inflow=point_category",
+    "alt": [],
+    "amount": "랜덤",
+    "openAt": null,
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기",
+     "하루 2~3회",
+     "행사 기간에만 적립"
+    ],
+    "optional": false
+   },
+   {
+    "id": "334b8cdf5d",
+    "name": "랜덤 포인트 3회에서 최대 6회 받기",
+    "url": "https://point.pay.naver.com/main?category=quickreward",
+    "alt": [],
+    "amount": "랜덤",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "967a6e2660",
+    "name": "마이펫 키우기",
+    "url": "https://new-m.pay.naver.com/public/sharing/paypet",
+    "alt": [],
+    "amount": "미확인",
+    "openAt": null,
+    "notes": [],
+    "optional": true
+   },
+   {
+    "id": "c08d997b2d",
+    "name": "쇼핑지원금",
+    "url": "https://mkt.naver.com/store_discovery",
+    "alt": [],
+    "amount": "미확인",
+    "openAt": null,
+    "notes": [],
+    "optional": true
+   }
+  ],
+  "source": "https://damoang.net/economy/84865"
+ },
+ "quiz": {
+  "ok": true,
+  "at": "13:57",
+  "items": [
+   {
+    "app": "토스",
+    "name": "토스 두근두근 1등찍기 행운퀴즈",
+    "amount": "약 150원",
+    "rows": [
+     {
+      "round": 1,
+      "question": "토스 두근두근 1등 찍기 팀플전 (오전) (1회차)",
+      "answers": [
+       {
+        "text": "파테크 드라이기",
+        "copy": "파테크 드라이기"
+       }
+      ],
+      "check": false,
+      "openAt": null
+     },
+     {
+      "round": 2,
+      "question": "토스 두근두근 1등 찍기 팀플전 (오후) (2회차)",
+      "answers": [
+       {
+        "text": "유닉스 고데기",
+        "copy": "유닉스 고데기"
+       }
+      ],
+      "check": false,
+      "openAt": null
+     }
+    ]
+   },
+   {
+    "app": "카카오뱅크",
+    "name": "카카오뱅크 AI 이모지 퀴즈",
+    "amount": "약 50원",
+    "rows": [
+     {
+      "round": 1,
+      "question": "AI 이모지 퀴즈 (아침 8시) (1회차)",
+      "answers": [
+       {
+        "text": "헬멧",
+        "copy": "헬멧"
+       }
+      ],
+      "check": false,
+      "openAt": "08:00"
+     },
+     {
+      "round": 2,
+      "question": "AI 이모지 퀴즈 (점심 12시) (2회차)",
+      "answers": [
+       {
+        "text": "핀테크",
+        "copy": "핀테크"
+       }
+      ],
+      "check": false,
+      "openAt": "12:00"
+     },
+     {
+      "round": 3,
+      "question": "AI 이모지 퀴즈 3회차",
+      "answers": [],
+      "check": false,
+      "openAt": "20:00"
+     }
+    ]
+   },
+   {
+    "app": "카카오뱅크",
+    "name": "카카오뱅크 OX 퀴즈",
+    "amount": "약 50원",
+    "rows": [
+     {
+      "round": 1,
+      "question": "Apple Pay로 결제하면 카카오뱅크 체크카드도 할부 결제를 할 수 있다.",
+      "answers": [
+       {
+        "text": "X (아니다)",
+        "copy": "X"
+       }
+      ],
+      "check": false,
+      "openAt": null
+     }
+    ]
+   },
+   {
+    "app": "케이뱅크",
+    "name": "케이뱅크 AI퀴즈 · 퀴즈쇼",
+    "amount": "약 50원",
+    "rows": [
+     {
+      "round": 1,
+      "question": "영국과 캐나다 등에서 크리스마스 다음 날인 12월 26일을 부르는 명칭은?",
+      "answers": [
+       {
+        "text": "① 박싱데이",
+        "copy": "박싱데이"
+       }
+      ],
+      "check": false,
+      "openAt": null
+     }
+    ]
+   }
+  ],
+  "source": "https://quiz.jjyu.co.kr/today/"
+ }
+}

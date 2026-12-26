@@ -1,0 +1,8 @@
+# 개인 기록은 올리지 않는다
+앱테크_보고서.md
+*.local.*
+.claude/
+
+__pycache__/
+desktop.ini
+~$*

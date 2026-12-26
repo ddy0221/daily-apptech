@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<title>오늘의 앱테크</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>오늘의 앱테크</h1>
+  <p id="updated">불러오는 중</p>
+</header>
+<p id="alert" class="alert" role="status" hidden></p>
+
+<main>
+  <section id="links-section" aria-labelledby="links-title">
+    <h2 id="links-title">적립 링크</h2>
+    <p id="links-error" class="alert" hidden></p>
+    <ul id="links" class="list"></ul>
+    <div id="extra" hidden>
+      <h3>시간 남을 때만</h3>
+      <p class="hint">금액이 확인되지 않아 큰 버튼과 진행 표시에서 뺐어요.</p>
+      <ul id="extra-links" class="list"></ul>
+    </div>
+  </section>
+
+  <section id="quiz-section" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">퀴즈 정답</h2>
+    <p id="quiz-error" class="alert" hidden></p>
+    <div id="quiz"></div>
+  </section>
+
+  <section aria-labelledby="log-title">
+    <h2 id="log-title">오늘 기록</h2>
+    <div class="fields">
+      <label>날짜 <input id="log-date" type="date"></label>
+      <label>받은 금액(원) <input id="log-won" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 63"></label>
+      <label>걸린 시간(분) <input id="log-min" type="number" inputmode="decimal" min="0" step="0.5" placeholder="예: 5"></label>
+    </div>
+    <button id="log-save" type="button" class="wide">저장</button>
+    <dl class="stats">
+      <div><dt>하루 평균 금액</dt><dd id="avg-won">-</dd></div>
+      <div><dt>하루 평균 시간</dt><dd id="avg-min">-</dd></div>
+      <div><dt>기록한 날</dt><dd id="log-days">0일</dd></div>
+    </dl>
+    <ul id="log-list" class="log"></ul>
+    <button id="log-copy" type="button" class="wide quiet">기록 복사</button>
+    <p class="hint">완료 표시와 기록은 이 핸드폰 브라우저에만 있어요. 브라우저 기록을 지우면 함께 사라져요.</p>
+  </section>
+
+  <footer class="hint">
+    자료 출처: <a id="src-links" href="https://damoang.net/economy" target="_blank" rel="noopener noreferrer">다모앙</a>,
+    <a href="https://quiz.jjyu.co.kr/today/" target="_blank" rel="noopener noreferrer">QUIZDAY</a>.
+    금액은 출처에 적힌 값이고 실제 적립과 다를 수 있어요.
+  </footer>
+</main>
+
+<div id="bar">
+  <div class="progress">
+    <span id="progress-text" aria-live="polite">0개 중 0개 완료</span>
+    <progress id="progress" value="0" max="1" aria-labelledby="progress-text"></progress>
+  </div>
+  <a id="next" class="next" target="_blank" rel="noopener">불러오는 중</a>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="alert">이 페이지는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
