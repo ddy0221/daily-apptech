@@ -3,6 +3,7 @@
 - 표준 라이브러리만 사용. 링크를 누르거나 퀴즈를 제출하는 기능은 없다.
 - 읽어온 글은 자료로만 다룬다. 글 문장은 그대로 옮기지 않고 이름, 금액, 시각, 주소만 뽑는다.
 - 막히면 우회하지 않고 실패로 기록한다.
+- 링크 출처가 GitHub의 접속을 거절하므로 GitHub에서는 --quiz-only로 실행해 접속하지 않는다.
 """
 import hashlib
 import html
@@ -386,12 +387,16 @@ def save(path, value):
                     encoding="utf-8", newline="\n")
 
 
-def main():
+def skip_links(today):
+    raise SourceError("PC가 아직 링크를 받지 않음. PC를 켜면 갱신돼요")
+
+
+def main(quiz_only=False):
     now = datetime.now(KST)
     today = now.date()
     old = load(DATA, {})
     result = {"date": today.isoformat(), "updatedAt": now.isoformat(timespec="minutes")}
-    for key, collect in (("links", collect_links), ("quiz", collect_quiz)):
+    for key, collect in (("links", skip_links if quiz_only else collect_links), ("quiz", collect_quiz)):
         try:
             result[key] = {"ok": True, "at": now.strftime("%H:%M"), **collect(today)}
         except Exception as e:  # 한쪽이 실패해도 다른 쪽은 살린다.
@@ -413,4 +418,4 @@ def main():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main()
+    main("--quiz-only" in sys.argv[1:])

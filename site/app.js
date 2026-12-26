@@ -105,6 +105,7 @@ const number = (n) => n.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
 // ---------- 적립 링크 ----------
 
 const isToday = () => Boolean(data) && data.date === now().day;
+const isComplete = () => isToday() && data.links.ok && data.quiz.ok;
 const isLater = (x) => Boolean(x.openAt) && x.openAt > now().time;
 const linkItems = () => (isToday() && data.links.ok ? data.links.items.filter((i) => safe(i.url)) : []);
 
@@ -336,12 +337,12 @@ document.addEventListener("focusout", () => document.body.classList.remove("typi
 // 다른 앱에 다녀오거나 날짜가 바뀌면 다시 확인한다.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
-  if (isToday()) render(); else load();
+  if (isComplete()) render(); else load();
 });
 setInterval(() => {
   const active = document.activeElement;
   if (document.hidden || (active && active.matches("input"))) return;
-  if (isToday()) render(); else load();
+  if (isComplete()) render(); else load();
 }, 60000);
 
 render();
