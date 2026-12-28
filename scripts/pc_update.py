@@ -1,13 +1,15 @@
 """PC 예약 작업용: GitHub의 최신 내용을 받고, 자료를 모아 올린다.
 
+- 30분마다 실행된다. 오전 8시 45분 전이거나 오늘 링크를 이미 받았으면 인터넷 접속 없이 바로 끝낸다.
 - 자료 파일 두 개만 커밋한다. 충돌하면 강제로 덮어쓰지 않고 멈춘다.
 - 결과는 pc_update.local.log에 남긴다. 이 파일은 GitHub에 올라가지 않는다.
 """
+import json
 import os
 import shutil
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +17,8 @@ LOG = ROOT / "pc_update.local.log"
 FILES = ["site/data.json", "history.json"]
 GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "PYTHONIOENCODING": "utf-8"}
+KST = timezone(timedelta(hours=9))
+START = time(8, 45)
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -36,6 +40,15 @@ def git(*args, check=True):
     return run(GIT, *args, check=check)
 
 
+def links_today():
+    """저장된 자료가 오늘 것이면 링크 부분을, 아니면 빈 값을 돌려준다."""
+    try:
+        data = json.loads((ROOT / "site" / "data.json").read_text(encoding="utf-8"))
+        return data["links"] if data["date"] == datetime.now(KST).date().isoformat() else {}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def restore():
     git("restore", "--staged", "--worktree", "--", *FILES)
 
@@ -46,9 +59,14 @@ def once():
     git("pull", "--ff-only", "origin", "main")
     if git("rev-list", "origin/main..HEAD").stdout.strip():
         raise RuntimeError("아직 올리지 않은 커밋이 있어 멈춤")
+    before = links_today()
     python = Path(sys.executable).with_name("python.exe" if os.name == "nt" else "python3")
     log(run(str(python), str(ROOT / "scripts" / "update.py")).stdout)
     if not git("status", "--porcelain", "--", *FILES).stdout.strip():
+        return True
+    after = links_today()
+    if not after.get("ok") and after.get("error") == before.get("error"):
+        restore()  # 같은 실패를 30분마다 다시 올리지 않는다.
         return True
     git("commit", "-m", "자료 갱신", "--", *FILES)
     pushed = git("push", "origin", "main", check=False)
@@ -62,6 +80,8 @@ def once():
 
 
 def main():
+    if datetime.now(KST).time() < START or links_today().get("ok"):
+        return 0
     try:
         if git("branch", "--show-current").stdout.strip() != "main":
             raise RuntimeError("main 브랜치가 아니라 멈춤")

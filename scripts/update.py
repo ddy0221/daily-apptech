@@ -493,7 +493,7 @@ def save(path, value):
 
 
 def skip_links(today):
-    raise SourceError("PC가 아직 링크를 받지 않음. PC를 켜면 갱신돼요")
+    raise SourceError("PC가 아직 링크를 받지 않음. PC를 켜 두면 30분쯤 안에 갱신돼요")
 
 
 def main(quiz_only=False):
@@ -503,14 +503,17 @@ def main(quiz_only=False):
     result = {"date": today.isoformat(), "updatedAt": now.isoformat(timespec="minutes")}
     for key, collect in (("links", skip_links if quiz_only else collect_links), ("quiz", collect_quiz),
                          ("panels", collect_panels)):
+        kept = old.get(key) or {}
+        if key == "panels" and old.get("date") == result["date"] and kept.get("ok"):
+            result[key] = kept  # 공고는 하루 한 번만 받는다.
+            continue
         try:
             result[key] = {"ok": True, "at": now.strftime("%H:%M"), **collect(today)}
         except Exception as e:  # 한쪽이 실패해도 다른 쪽은 살린다.
             reason = str(e) if isinstance(e, SourceError) else "자료를 읽는 중 오류"
             print(f"실패({key}): {type(e).__name__}: {e}")
-            previous = old.get(key) or {}
-            if old.get("date") == result["date"] and previous.get("ok"):
-                result[key] = previous  # 오늘 이미 성공한 자료는 유지
+            if old.get("date") == result["date"] and kept.get("ok"):
+                result[key] = kept  # 오늘 이미 성공한 자료는 유지
             else:
                 result[key] = {"ok": False, "error": reason, "items": []}
     save(DATA, result)
