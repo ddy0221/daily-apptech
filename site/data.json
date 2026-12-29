@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updatedAt": "2026-12-29T08:47+09:00",
+ "updatedAt": "2026-12-29T13:53+09:00",
  "links": {
   "ok": true,
   "at": "08:47",
@@ -161,7 +161,7 @@
  },
  "quiz": {
   "ok": true,
-  "at": "08:47",
+  "at": "13:53",
   "items": [
    {
     "app": "토스",
@@ -191,6 +191,18 @@
       ],
       "check": false,
       "openAt": null
+     },
+     {
+      "round": 3,
+      "question": "로지텍G 연말 특급 행사 최대 □□% 할인 혜택",
+      "answers": [
+       {
+        "text": "67",
+        "copy": "67"
+       }
+      ],
+      "check": false,
+      "openAt": null
      }
     ]
    },
@@ -213,8 +225,13 @@
      },
      {
       "round": 2,
-      "question": "AI 이모지 퀴즈 2회차",
-      "answers": [],
+      "question": "카카오뱅크 AI 이모지 퀴즈 (2회차)",
+      "answers": [
+       {
+        "text": "에누리",
+        "copy": "에누리"
+       }
+      ],
       "check": false,
       "openAt": "12:00"
      },
