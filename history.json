@@ -18,5 +18,9 @@
  "2026-12-29": {
   "links": true,
   "quiz": true
+ },
+ "2026-12-30": {
+  "links": false,
+  "quiz": true
  }
 }
