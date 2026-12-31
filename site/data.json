@@ -1,6 +1,6 @@
 {
- "date": "2026-12-30",
- "updatedAt": "2026-12-30T12:42+09:00",
+ "date": "2026-12-31",
+ "updatedAt": "2026-12-31T12:50+09:00",
  "links": {
   "ok": false,
   "error": "PC가 아직 링크를 받지 않음. PC를 켜 두면 30분쯤 안에 갱신돼요",
@@ -8,7 +8,7 @@
  },
  "quiz": {
   "ok": true,
-  "at": "12:42",
+  "at": "12:50",
   "items": [
    {
     "app": "토스",
@@ -17,11 +17,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "로지텍G 연말 특급 행사 최대 OO% 할인 혜택 종료 전 만나보세요",
+      "question": "비타민 캡슐팩 해리포터 삼총사 무드등 문제",
       "answers": [
        {
-        "text": "67",
-        "copy": "67"
+        "text": "패트로누스",
+        "copy": "패트로누스"
        }
       ],
       "check": false,
@@ -32,8 +32,8 @@
       "question": "토스 두근두근 1등 찍기 팀플전 (오전) (2회차)",
       "answers": [
        {
-        "text": "더킹 엘사크리스탈 조명",
-        "copy": "더킹 엘사크리스탈 조명"
+        "text": "다이어트하기",
+        "copy": "다이어트하기"
        }
       ],
       "check": false,
@@ -44,8 +44,8 @@
       "question": "토스 두근두근 1등 찍기 팀플전 (오후) (3회차)",
       "answers": [
        {
-        "text": "유토렉스 칫솔살균기",
-        "copy": "유토렉스 칫솔살균기"
+        "text": "체럭키우기",
+        "copy": "체럭키우기"
        }
       ],
       "check": false,
@@ -60,11 +60,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "오전 8시 운송수단 이모지가 뜻하는 단어는? (초성 ㄱㅋㅂ)",
+      "question": "AI 이모지 퀴즈 (아침 8시) (1회차)",
       "answers": [
        {
-        "text": "급커브",
-        "copy": "급커브"
+        "text": "수상",
+        "copy": "수상"
        }
       ],
       "check": false,
@@ -72,11 +72,11 @@
      },
      {
       "round": 2,
-      "question": "카카오뱅크 AI 이모지 퀴즈 (2회차)",
+      "question": "AI 이모지 퀴즈 (점심 12시) (2회차)",
       "answers": [
        {
-        "text": "원두",
-        "copy": "원두"
+        "text": "달러패권",
+        "copy": "달러패권"
        }
       ],
       "check": false,
@@ -98,11 +98,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "Apple Pay로 결제해도 포인트를 적립하고 사용할 수 있다.",
+      "question": "분양잔금대출은 모든 아파트 구매 시 신청할 수 있다.",
       "answers": [
        {
-        "text": "O",
-        "copy": "O"
+        "text": "X",
+        "copy": "X"
        }
       ],
       "check": false,
@@ -117,11 +117,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "스페인에서 새해의 행운을 기원하며 자정에 12알을 먹는 전통이 있는 과일은?",
+      "question": "2027년을 육십갑자로 나타낸 것은?",
       "answers": [
        {
-        "text": "③ 포도",
-        "copy": "포도"
+        "text": "④ 정미년",
+        "copy": "정미년"
        }
       ],
       "check": false,
@@ -134,8 +134,29 @@
  },
  "panels": {
   "ok": true,
-  "at": "12:42",
+  "at": "12:50",
   "items": [
+   {
+    "id": "e817a2397a",
+    "name": "울산·경남 거주자 20~60대 남녀 공연장 이용자 좌담회",
+    "url": "https://fgdalba.com/%ec%9a%b8%ec%82%b0%c2%b7%ea%b2%bd%eb%82%a8-%ea%b1%b0%ec%a3%bc%ec%9e%90-2060%eb%8c%80-%eb%82%a8%eb%85%80-%ea%b3%b5%ec%97%b0%ec%9e%a5-%ec%9d%b4%ec%9a%a9%ec%9e%90-%ec%a2%8c%eb%8b%b4%ed%9a%8c/",
+    "amount": "50,000원",
+    "posted": "2026-12-30",
+    "notes": [
+     "대상: 남녀 (세부 조건은 공고에서 확인)",
+     "1월 11일까지 진행"
+    ]
+   },
+   {
+    "id": "b1e4da0fa3",
+    "name": "게임 이용자 온라인 커뮤니티 모집 (만 14~30세 남녀)",
+    "url": "https://fgdalba.com/%ea%b2%8c%ec%9e%84-%ec%9d%b4%ec%9a%a9%ec%9e%90-%ec%98%a8%eb%9d%bc%ec%9d%b8-%ec%bb%a4%eb%ae%a4%eb%8b%88%ed%8b%b0-%eb%aa%a8%ec%a7%91-%eb%a7%8c-1430%ec%84%b8-%eb%82%a8%eb%85%80/",
+    "amount": "미확인",
+    "posted": "2026-12-30",
+    "notes": [
+     "대상: 만 14~30세 남녀 (세부 조건은 공고에서 확인)"
+    ]
+   },
    {
     "id": "aa156397c4",
     "name": "자영업자 및 특수고용 종사자 온라인 인터뷰",
@@ -185,16 +206,6 @@
     "notes": [
      "대상: 만 30~59세 여성 수도권 (세부 조건은 공고에서 확인)",
      "1월 25일까지 진행"
-    ]
-   },
-   {
-    "id": "34765fa47e",
-    "name": "출시 전 AI 신기능을 먼저 써 보실 ‘온라인 테스터 커뮤니티’ 모집",
-    "url": "https://fgdalba.com/%ec%b6%9c%ec%8b%9c-%ec%a0%84-ai-%ec%8b%a0%ea%b8%b0%eb%8a%a5%ec%9d%84-%eb%a8%bc%ec%a0%80-%ec%8d%a8-%eb%b3%b4%ec%8b%a4-%ec%98%a8%eb%9d%bc%ec%9d%b8-%ed%85%8c%ec%8a%a4%ed%84%b0-%ec%bb%a4%eb%ae%a4/",
-    "amount": "미확인",
-    "posted": "2026-12-18",
-    "notes": [
-     "대상: 만 18~24세 남녀 (세부 조건은 공고에서 확인)"
     ]
    }
   ],
