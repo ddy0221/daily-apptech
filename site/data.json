@@ -1,64 +1,26 @@
 {
- "date": "2027-01-01",
- "updatedAt": "2027-01-01T21:39+09:00",
+ "date": "2027-01-02",
+ "updatedAt": "2027-01-02T08:47+09:00",
  "links": {
   "ok": true,
-  "at": "21:39",
+  "at": "08:47",
   "items": [
    {
-    "id": "4177dc3595",
-    "name": "네이버 버드",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010101_2701_1223",
+    "id": "80bbad2d01",
+    "name": "KB손해보험",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010201_2701_02_1847",
     "alt": [],
     "amount": "15원",
     "openAt": null,
-    "notes": [],
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기"
+    ],
     "optional": false
    },
    {
-    "id": "56f1119760",
-    "name": "네이버 버드 1",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_270101_1226",
-    "alt": [],
-    "amount": "10원",
-    "openAt": null,
-    "notes": [],
-    "optional": false
-   },
-   {
-    "id": "53af59b444",
-    "name": "네이버 버드 2",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_270101_1266",
-    "alt": [],
-    "amount": "10원",
-    "openAt": null,
-    "notes": [],
-    "optional": false
-   },
-   {
-    "id": "da11db98c8",
-    "name": "미래에셋증권",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_20270101_2701_1016",
-    "alt": [],
-    "amount": "2원",
-    "openAt": null,
-    "notes": [],
-    "optional": false
-   },
-   {
-    "id": "34a6fc0f73",
-    "name": "한국투자증권",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_20270101_2701_1001",
-    "alt": [],
-    "amount": "2원",
-    "openAt": null,
-    "notes": [],
-    "optional": false
-   },
-   {
-    "id": "2cc7371572",
+    "id": "7dee8c697d",
     "name": "Npay 혜택",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_270101",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_270102",
     "alt": [],
     "amount": "1원",
     "openAt": null,
@@ -66,9 +28,9 @@
     "optional": false
    },
    {
-    "id": "0c88b36a0e",
-    "name": "Npay 삼성페이",
-    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_spay_270101",
+    "id": "85b7be6ead",
+    "name": "Npay 마이카",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_mycar_270102",
     "alt": [],
     "amount": "1원",
     "openAt": null,
@@ -141,26 +103,6 @@
     "optional": false
    },
    {
-    "id": "67d070cabe",
-    "name": "코카콜라",
-    "url": "https://ofw.adison.co/u/naverpay/ads/997288",
-    "alt": [],
-    "amount": "1원",
-    "openAt": null,
-    "notes": [],
-    "optional": false
-   },
-   {
-    "id": "589a73f03b",
-    "name": "CJ웰케어",
-    "url": "https://ofw.adison.co/u/naverpay/ads/1149069",
-    "alt": [],
-    "amount": "1원",
-    "openAt": null,
-    "notes": [],
-    "optional": false
-   },
-   {
     "id": "473b79ddb0",
     "name": "네이버 운세",
     "url": "https://ofw.adison.co/u/naverpay/ads/730013",
@@ -217,11 +159,11 @@
     "optional": true
    }
   ],
-  "source": "https://damoang.net/economy/85105"
+  "source": "https://damoang.net/economy/85143"
  },
  "quiz": {
   "ok": true,
-  "at": "21:39",
+  "at": "08:47",
   "items": [
    {
     "app": "토스",
@@ -230,11 +172,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "비타민 캡슐팩 구매하면 해리포터 삼총사의 OOOOO 무드등을 드려요 (ㅍㅌㄹㄴㅅ)",
+      "question": "토스 두근두근 1등 찍기 팀플전 (오전) (1회차)",
       "answers": [
        {
-        "text": "패트로누스",
-        "copy": "패트로누스"
+        "text": "닭한마리 칼국수 밀키트",
+        "copy": "닭한마리 칼국수 밀키트"
        }
       ],
       "check": false,
@@ -242,23 +184,11 @@
      },
      {
       "round": 2,
-      "question": "토스 두근두근 1등 찍기 팀플전 (오전) (2회차)",
+      "question": "토스 두근두근 1등 찍기 팀플전 (오후) (2회차)",
       "answers": [
        {
-        "text": "홈플래닛 유리티포트",
-        "copy": "홈플래닛 유리티포트"
-       }
-      ],
-      "check": false,
-      "openAt": null
-     },
-     {
-      "round": 3,
-      "question": "토스 두근두근 1등 찍기 팀플전 (오후) (3회차)",
-      "answers": [
-       {
-        "text": "생과일 디저트 or 마일드선크림",
-        "copy": "생과일 디저트 or 마일드선크림"
+        "text": "나이키운동복 세트",
+        "copy": "나이키운동복 세트"
        }
       ],
       "check": false,
@@ -273,11 +203,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "AI 이모지 퀴즈 (아침 8시) (1회차)",
+      "question": "08:00 금융 관련 이모지 퀴즈 (첫 글자 힌트 '변')",
       "answers": [
        {
-        "text": "외환",
-        "copy": "외환"
+        "text": "변동금리",
+        "copy": "변동금리"
        }
       ],
       "check": false,
@@ -285,25 +215,15 @@
      },
      {
       "round": 2,
-      "question": "AI 이모지 퀴즈 (점심 12시) (2회차)",
-      "answers": [
-       {
-        "text": "조경",
-        "copy": "조경"
-       }
-      ],
+      "question": "AI 이모지 퀴즈 2회차",
+      "answers": [],
       "check": false,
       "openAt": "12:00"
      },
      {
       "round": 3,
-      "question": "카카오뱅크 AI 이모지 퀴즈 (3회차)",
-      "answers": [
-       {
-        "text": "설비공",
-        "copy": "설비공"
-       }
-      ],
+      "question": "AI 이모지 퀴즈 3회차",
+      "answers": [],
       "check": false,
       "openAt": "20:00"
      }
@@ -316,7 +236,7 @@
     "rows": [
      {
       "round": 1,
-      "question": "신축 아파트 입주 전 예상 금리와 한도를 모바일로 빠르게 조회할 수 있다.",
+      "question": "카카오뱅크 분양잔금대출은 신축 아파트 등기권리증 수령까지 협약 법무법인과 함께한다.",
       "answers": [
        {
         "text": "O",
@@ -335,11 +255,11 @@
     "rows": [
      {
       "round": 1,
-      "question": "영어로 1월을 뜻하는 'January'의 어원이 된 로마 신화 속 신은?",
+      "question": "전통 풍수지리에서 집터나 마을의 뒤쪽에 자리하며 중심이 되는 산을 뜻하는 용어는? (보기: ① 주산, ② 안산, ③ 조산, ④ 객산)",
       "answers": [
        {
-        "text": "1번 야누스",
-        "copy": "야누스"
+        "text": "1번 주산",
+        "copy": "주산"
        }
       ],
       "check": false,
@@ -352,7 +272,7 @@
  },
  "panels": {
   "ok": true,
-  "at": "12:59",
+  "at": "08:47",
   "items": [
    {
     "id": "e817a2397a",
