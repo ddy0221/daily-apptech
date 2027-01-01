@@ -1,14 +1,227 @@
 {
  "date": "2027-01-01",
- "updatedAt": "2027-01-01T12:59+09:00",
+ "updatedAt": "2027-01-01T21:39+09:00",
  "links": {
-  "ok": false,
-  "error": "PC가 아직 링크를 받지 않음. PC를 켜 두면 30분쯤 안에 갱신돼요",
-  "items": []
+  "ok": true,
+  "at": "21:39",
+  "items": [
+   {
+    "id": "4177dc3595",
+    "name": "네이버 버드",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010101_2701_1223",
+    "alt": [],
+    "amount": "15원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "56f1119760",
+    "name": "네이버 버드 1",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_270101_1226",
+    "alt": [],
+    "amount": "10원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "53af59b444",
+    "name": "네이버 버드 2",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_270101_1266",
+    "alt": [],
+    "amount": "10원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "da11db98c8",
+    "name": "미래에셋증권",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_20270101_2701_1016",
+    "alt": [],
+    "amount": "2원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "34a6fc0f73",
+    "name": "한국투자증권",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_20270101_2701_1001",
+    "alt": [],
+    "amount": "2원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "2cc7371572",
+    "name": "Npay 혜택",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_270101",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "0c88b36a0e",
+    "name": "Npay 삼성페이",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_spay_270101",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "7ceca9a0be",
+    "name": "연금 혜택 확인",
+    "url": "https://point.pay.naver.com/mission-detail?dataType=module&rank=7&pageKey=pensionmission&rankType=RANDOM_DAILY&sortCompletedAdToLast=false&mssCode=pensionmission",
+    "alt": [],
+    "amount": "20원",
+    "openAt": null,
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기",
+     "열린 화면에서 배너를 눌러야 함",
+     "일주일에 한 번"
+    ],
+    "optional": false
+   },
+   {
+    "id": "2d7bddd82b",
+    "name": "마이카",
+    "url": "https://mycar.naver.com/?from=push1",
+    "alt": [
+     "https://mycar.naver.com/?from=infoPush"
+    ],
+    "amount": "최대 12원",
+    "openAt": null,
+    "notes": [
+     "열린 화면에서 배너를 눌러야 함"
+    ],
+    "optional": false
+   },
+   {
+    "id": "d2ca845f9b",
+    "name": "결제홈 하단 위아래 스크롤 15초 보기",
+    "url": "https://new-m.pay.naver.com/historybenefit/home",
+    "alt": [],
+    "amount": "10원",
+    "openAt": null,
+    "notes": [
+     "15초 머물러야 함",
+     "한 달 5회까지"
+    ],
+    "optional": false
+   },
+   {
+    "id": "8b14c56482",
+    "name": "네이버페이 홈",
+    "url": "https://home.pay.naver.com/?from=main_pay_icon",
+    "alt": [
+     "https://home.pay.naver.com/?from=pay_main"
+    ],
+    "amount": "3원",
+    "openAt": null,
+    "notes": [
+     "열린 화면에서 적립 버튼을 눌러야 함"
+    ],
+    "optional": false
+   },
+   {
+    "id": "e360a62f1b",
+    "name": "쇼핑라이브 적립",
+    "url": "https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074",
+    "alt": [],
+    "amount": "1원씩 1건",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "67d070cabe",
+    "name": "코카콜라",
+    "url": "https://ofw.adison.co/u/naverpay/ads/997288",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "589a73f03b",
+    "name": "CJ웰케어",
+    "url": "https://ofw.adison.co/u/naverpay/ads/1149069",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "473b79ddb0",
+    "name": "네이버 운세",
+    "url": "https://ofw.adison.co/u/naverpay/ads/730013",
+    "alt": [],
+    "amount": "1원",
+    "openAt": null,
+    "notes": [
+     "행사 기간에만 적립"
+    ],
+    "optional": false
+   },
+   {
+    "id": "1dfb679fb3",
+    "name": "보험 방문 랜덤 포인트",
+    "url": "https://insurance.pay.naver.com/?inflow=point_category",
+    "alt": [],
+    "amount": "랜덤",
+    "openAt": null,
+    "notes": [
+     "가입이나 신청 화면이 나오면 그만두기",
+     "하루 2~3회",
+     "행사 기간에만 적립"
+    ],
+    "optional": false
+   },
+   {
+    "id": "334b8cdf5d",
+    "name": "랜덤 포인트 3회에서 최대 6회 받기",
+    "url": "https://point.pay.naver.com/main?category=quickreward",
+    "alt": [],
+    "amount": "랜덤",
+    "openAt": null,
+    "notes": [],
+    "optional": false
+   },
+   {
+    "id": "967a6e2660",
+    "name": "마이펫 키우기",
+    "url": "https://new-m.pay.naver.com/public/sharing/paypet",
+    "alt": [],
+    "amount": "미확인",
+    "openAt": null,
+    "notes": [],
+    "optional": true
+   },
+   {
+    "id": "c08d997b2d",
+    "name": "쇼핑지원금",
+    "url": "https://mkt.naver.com/store_discovery",
+    "alt": [],
+    "amount": "미확인",
+    "openAt": null,
+    "notes": [],
+    "optional": true
+   }
+  ],
+  "source": "https://damoang.net/economy/85105"
  },
  "quiz": {
   "ok": true,
-  "at": "12:59",
+  "at": "21:39",
   "items": [
    {
     "app": "토스",
@@ -84,8 +297,13 @@
      },
      {
       "round": 3,
-      "question": "AI 이모지 퀴즈 3회차",
-      "answers": [],
+      "question": "카카오뱅크 AI 이모지 퀴즈 (3회차)",
+      "answers": [
+       {
+        "text": "설비공",
+        "copy": "설비공"
+       }
+      ],
       "check": false,
       "openAt": "20:00"
      }

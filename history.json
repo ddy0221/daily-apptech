@@ -28,7 +28,7 @@
   "quiz": true
  },
  "2027-01-01": {
-  "links": false,
+  "links": true,
   "quiz": true
  }
 }
