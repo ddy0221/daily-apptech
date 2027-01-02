@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "updatedAt": "2027-01-02T08:47+09:00",
+ "updatedAt": "2027-01-02T12:39+09:00",
  "links": {
   "ok": true,
   "at": "08:47",
@@ -163,7 +163,7 @@
  },
  "quiz": {
   "ok": true,
-  "at": "08:47",
+  "at": "12:39",
   "items": [
    {
     "app": "토스",
@@ -215,8 +215,13 @@
      },
      {
       "round": 2,
-      "question": "AI 이모지 퀴즈 2회차",
-      "answers": [],
+      "question": "카카오뱅크 AI 이모지 퀴즈 (2회차)",
+      "answers": [
+       {
+        "text": "맛국물",
+        "copy": "맛국물"
+       }
+      ],
       "check": false,
       "openAt": "12:00"
      },
